@@ -2,22 +2,18 @@ package com.geeks.rickmorty.data.datasource
 
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
-import org.koin.dsl.module
 import retrofit2.Retrofit
 import java.util.concurrent.TimeUnit
+import retrofit2.converter.gson.GsonConverterFactory
 
-val networkModule = module{
-
-}
-fun createRetrofit(
-    client: OkHttpClient
-) : Retrofit{
+fun createRetrofit(client: OkHttpClient): Retrofit {
     return Retrofit.Builder()
         .client(client)
         .baseUrl("https://rickandmortyapi.com/api/")
-        .build().apply { create(RickAndMortyApi::class.java) }
-
+        .addConverterFactory(GsonConverterFactory.create())
+        .build()
 }
+
 fun createOkHttpClient(
     interceptor: HttpLoggingInterceptor
 ): OkHttpClient{
