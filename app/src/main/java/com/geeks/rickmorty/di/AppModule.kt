@@ -16,20 +16,16 @@ import retrofit2.Retrofit
 
 val appModule = module {
 
-    // Network
     single { createHttpLoggingInterceptor() }
     single { createOkHttpClient(get()) }
     single { createRetrofit(get()) }
     single<RickAndMortyApi> { get<Retrofit>().create(RickAndMortyApi::class.java) }
 
-    // Repository
     single<CharacterRepository> { CharacterRepositoryImpl(api = get()) }
 
-    // UseCases
     factory { GetCharactersUseCase(get()) }
     factory { GetCharacterByIdUseCase(get()) }
 
-    // ViewModels
     viewModel { CharactersViewModel(get()) }
     viewModel { CharacterDetailViewModel(get()) }
 }

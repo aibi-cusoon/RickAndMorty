@@ -11,7 +11,7 @@ class CharacterRepositoryImpl(
 ) : CharacterRepository {
 
     override suspend fun getCharacters(): List<Character> {
-        Log.d("RM_NET", "request getAllCharacters()")
+        Log.d("ololo", "getAllCharacters()")
         return api.getAllCharacters()
             .results
             .orEmpty()

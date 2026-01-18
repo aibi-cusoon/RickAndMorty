@@ -20,7 +20,7 @@ class CharactersFragment : Fragment(R.layout.fragment_characters) {
     private val viewModel: CharactersViewModel by viewModel()
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        Log.d("RM_TEST", "CharactersFragment opened")
+        Log.d("ololo", "CharactersFragment")
         val binding = FragmentCharactersBinding.bind(view)
 
         val adapter = CharactersAdapter { id ->

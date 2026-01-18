@@ -19,7 +19,7 @@ class CharactersViewModel(
 
     fun load() {
         viewModelScope.launch {
-            Log.d("RM_NET", "load() started")
+            Log.d("ololo", "load started")
             _state.value = UiState.Loading
             try {
                 val data = getCharactersUseCase()
