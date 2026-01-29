@@ -19,12 +19,17 @@ class CharacterDetailViewModel(
     fun load(id: Int) {
         viewModelScope.launch {
             _state.value = UiState.Loading
-            try {
-                val character = getCharacterByIdUseCase(id)
-                _state.value = UiState.Success(character)
-            } catch (e: Exception) {
-                _state.value = UiState.Error(e.message ?: "Ошибка загрузки")
-            }
+
+            val result = getCharacterByIdUseCase(id)
+
+            result.fold(
+                ifLeft = { failure ->
+                    _state.value = UiState.Error(failure.message ?: "Ошибка загрузки")
+                },
+                ifRight = { character ->
+                    _state.value = UiState.Success(character)
+                }
+            )
         }
     }
 }

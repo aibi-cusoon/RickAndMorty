@@ -1,6 +1,5 @@
 package com.geeks.rickmorty.presentation.characters
 
-import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.geeks.rickmorty.domain.model.Character
@@ -19,14 +18,18 @@ class CharactersViewModel(
 
     fun load() {
         viewModelScope.launch {
-            Log.d("ololo", "load started")
             _state.value = UiState.Loading
-            try {
-                val data = getCharactersUseCase()
-                _state.value = UiState.Success(data)
-            } catch (e: Exception) {
-                _state.value = UiState.Error(e.message ?: "Ошибка загрузки")
-            }
+
+            val result = getCharactersUseCase()
+
+            result.fold(
+                ifLeft = { failure ->
+                    _state.value = UiState.Error(failure.message ?: "Ошибка загрузки")
+                },
+                ifRight = { data ->
+                    _state.value = UiState.Success(data)
+                }
+            )
         }
     }
 }
