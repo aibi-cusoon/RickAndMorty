@@ -9,7 +9,7 @@ import com.geeks.rickmorty.data.repository.EpisodeRepositoryImpl
 import com.geeks.rickmorty.domain.repository.CharacterRepository
 import com.geeks.rickmorty.domain.repository.EpisodeRepository
 import com.geeks.rickmorty.domain.usecases.GetCharacterByIdUseCase
-import com.geeks.rickmorty.domain.usecases.GetCharactersUseCase
+import com.geeks.rickmorty.domain.usecases.GetCharactersPagingUseCase
 import com.geeks.rickmorty.domain.usecases.GetEpisodesByIdsUseCase
 import com.geeks.rickmorty.presentation.characters.CharactersViewModel
 import com.geeks.rickmorty.presentation.detail.CharacterDetailViewModel
@@ -28,11 +28,12 @@ val appModule = module {
     single<EpisodeRepository> { EpisodeRepositoryImpl(api = get<RickAndMortyApi>()) }
 
 
-    factory { GetCharactersUseCase(get()) }
     factory { GetCharacterByIdUseCase(get()) }
     factory { GetEpisodesByIdsUseCase(get()) }
 
-    // ViewModels
+    factory { GetCharactersPagingUseCase(get()) }
+    viewModel { CharactersViewModel(get()) }
+
     viewModel { CharactersViewModel(get()) }
     viewModel { CharacterDetailViewModel(get(), get()) }
 }

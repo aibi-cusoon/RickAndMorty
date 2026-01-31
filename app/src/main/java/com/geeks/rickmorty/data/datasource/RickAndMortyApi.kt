@@ -3,11 +3,14 @@ import com.geeks.rickmorty.data.model.CharactersResponseDto
 import com.geeks.rickmorty.data.model.EpisodeDto
 import retrofit2.http.GET
 import retrofit2.http.Path
+import retrofit2.http.Query
 
 interface RickAndMortyApi {
 
     @GET("character")
-    suspend fun getAllCharacters(): CharactersResponseDto
+    suspend fun getCharacters(
+        @Query("page") page: Int
+    ): CharactersResponseDto
 
     @GET("character/{id}")
     suspend fun getCharacterById(@Path("id") id: Int): CharacterDto

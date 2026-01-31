@@ -49,6 +49,8 @@ dependencies {
     implementation(libs.androidx.constraintlayout)
     implementation(libs.androidx.navigation.fragment.ktx)
     implementation(libs.androidx.navigation.ui.ktx)
+    implementation(libs.androidx.paging.common)
+    implementation(libs.androidx.leanback.paging)
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
@@ -67,5 +69,8 @@ dependencies {
     implementation(libs.coil)
 
     implementation(libs.converter.gson)
+
+    implementation(libs.androidx.paging.runtime)
+
 
 }

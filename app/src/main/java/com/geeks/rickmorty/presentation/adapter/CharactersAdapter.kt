@@ -2,8 +2,8 @@ package com.geeks.rickmorty.presentation.characters
 
 import android.view.LayoutInflater
 import android.view.ViewGroup
+import androidx.paging.PagingDataAdapter
 import androidx.recyclerview.widget.DiffUtil
-import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import coil.load
 import com.geeks.rickmorty.databinding.ItemCharacterBinding
@@ -11,7 +11,7 @@ import com.geeks.rickmorty.domain.model.Character
 
 class CharactersAdapter(
     private val onClick: (Int) -> Unit
-) : ListAdapter<Character, CharactersAdapter.VH>(Diff()) {
+) : PagingDataAdapter<Character, CharactersAdapter.VH>(Diff()) {
 
     class VH(val binding: ItemCharacterBinding) : RecyclerView.ViewHolder(binding.root)
 
@@ -21,7 +21,8 @@ class CharactersAdapter(
     }
 
     override fun onBindViewHolder(holder: VH, position: Int) {
-        val item = getItem(position)
+        val item = getItem(position) ?: return
+
         holder.binding.name.text = item.name
         holder.binding.subtitle.text = "${item.status} • ${item.species}"
         holder.binding.avatar.load(item.image)
