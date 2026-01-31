@@ -1,18 +1,18 @@
 package com.geeks.rickmorty.presentation.characters
 
 import android.os.Bundle
-import android.util.Log
+import androidx.lifecycle.lifecycleScope
+import androidx.paging.LoadState
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.launch
 import android.view.View
 import android.widget.Toast
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
-import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.geeks.rickmorty.R
 import com.geeks.rickmorty.databinding.FragmentCharactersBinding
-import com.geeks.rickmorty.presentation.common.UiState
-import kotlinx.coroutines.launch
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
 class CharactersFragment : Fragment(R.layout.fragment_characters) {
@@ -20,7 +20,6 @@ class CharactersFragment : Fragment(R.layout.fragment_characters) {
     private val viewModel: CharactersViewModel by viewModel()
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        Log.d("ololo", "CharactersFragment")
         val binding = FragmentCharactersBinding.bind(view)
 
         val adapter = CharactersAdapter { id ->
@@ -32,26 +31,25 @@ class CharactersFragment : Fragment(R.layout.fragment_characters) {
         binding.recycler.adapter = adapter
 
         viewLifecycleOwner.lifecycleScope.launch {
-            viewModel.state.collect { state ->
-                when (state) {
-                    UiState.Loading -> {
-                        binding.progress.isVisible = true
-                        binding.recycler.isVisible = false
-                    }
-                    is UiState.Success -> {
-                        binding.progress.isVisible = false
-                        binding.recycler.isVisible = true
-                        adapter.submitList(state.data)
-                    }
-                    is UiState.Error -> {
-                        binding.progress.isVisible = false
-                        binding.recycler.isVisible = true
-                        Toast.makeText(requireContext(), state.message, Toast.LENGTH_SHORT).show()
-                    }
-                }
+            viewModel.characters.collectLatest { pagingData ->
+                adapter.submitData(pagingData)
             }
         }
 
-        viewModel.load()
+        viewLifecycleOwner.lifecycleScope.launch {
+            adapter.loadStateFlow.collectLatest { state ->
+                val isLoading = state.refresh is LoadState.Loading
+                val isError = state.refresh is LoadState.Error
+
+                binding.progress.isVisible = isLoading
+                binding.recycler.isVisible = !isLoading
+
+                if (isError) {
+                    val e = (state.refresh as LoadState.Error).error
+                    Toast.makeText(requireContext(), e.message ?: "Ошибка загрузки", Toast.LENGTH_SHORT).show()
+                }
+            }
+        }
     }
 }
+
